@@ -6,6 +6,13 @@ const { users } = require('./db');
 function handle(req, res) {
   const url = new URL(req.url, 'http://localhost');
 
+  // Health check endpoint - returns OK status
+  if (url.pathname === '/health') {
+    res.statusCode = 200;
+    res.end(JSON.stringify({ ok: true }));
+    return;
+  }
+
   if (url.pathname === '/ping') {
     // command injection: host goes straight into a shell string
     exec('ping -c 1 ' + url.searchParams.get('host'), (err, out) => res.end(out || String(err)));
