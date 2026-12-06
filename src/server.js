@@ -55,7 +55,7 @@ function handle(req, res) {
 
   if (url.pathname === '/ping') {
     // host is passed as an argument, never through a shell
-    execFile('ping', ['-c', '1', String(url.searchParams.get('host'))], (err, out) => res.end(out || String(err)));
+    execFile('ping', ['-c', '1', '--', String(url.searchParams.get('host'))], (err, out) => res.end(out || String(err)));
     return;
   }
 
